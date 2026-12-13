@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | FAWAZ LUXE</title>
+
+    <link rel="icon" type="image/png" href="images/branding/favicon.png">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Animated Introduction -->
+
+    <div class="intro-screen">
+        <img src="images/branding/logo.png"
+            alt="FAWAZ LUXE"
+            class="intro-logo">
+    </div>
+
+    <main class="auth-container">
+
+        <!-- Branding Section -->
+
+        <section class="brand-section">
+
+            <img src="images/branding/logo.png"
+                alt="FAWAZ LUXE"
+                class="brand-logo">
+
+            <h1 class="brand-heading">
+                Elevate Your Everyday.
+            </h1>
+
+            <p class="brand-description">
+                Your next luxury experience awaits.
+                Discover something extraordinary.
+            </p>
+
+        </section>
+
+        <!-- Login Section -->
+
+        <section class="form-section">
+
+            <div class="form-container">
+
+                <h2 class="form-heading">Welcome Back</h2>
+
+                <p class="form-description">
+                    Sign in to continue your shopping experience.
+                </p>
+
+                <form id="login-form" novalidate>
+
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+
+                        <input type="email" id="email"
+                            placeholder="Enter your email">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input type="password" id="password"
+                                placeholder="Enter your password">
+
+                            <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword('password', this)">
+                                Show
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <p id="error-message" aria-live="polite"></p>
+
+                    <button type="submit" class="auth-button">
+                        Sign In
+                    </button>
+
+                </form>
+
+                <p class="auth-link">
+                    Don't have an account?
+                    <a href="signup.html">Create Account</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

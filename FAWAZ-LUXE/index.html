@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FAWAZ LUXE | Elevate Your Everyday</title>
+
+    <link rel="icon" type="image/png" href="images/branding/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="store-page">
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement-bar">
+        <p>Discover Premium Products. Elevate Your Everyday.</p>
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html">
+                <img src="images/branding/navbar-logo.png"
+                    alt="FAWAZ LUXE"
+                    class="navbar-logo">
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#products">Shop</a>
+            </div>
+
+            <div class="nav-actions">
+
+                <span id="user-greeting">Welcome</span>
+
+                <a href="cart.html" class="cart-link">
+                    Cart
+                    <span id="cart-count">0</span>
+                </a>
+
+                <button class="logout-button" onclick="logout()">
+                    Logout
+                </button>
+
+                <button class="menu-button" id="menu-button"
+                    aria-label="Toggle navigation">
+                    &#9776;
+                </button>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    THE PREMIUM COLLECTION
+                </span>
+
+                <h1>
+                    Luxury Meets
+                    <span>Everyday Living.</span>
+                </h1>
+
+                <p>
+                    Discover premium technology, contemporary
+                    fashion and timeless accessories designed
+                    to elevate your lifestyle.
+                </p>
+
+                <a href="#products" class="hero-button">
+                    Explore Collection &rarr;
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- CATEGORY SECTION -->
+
+        <section class="category-section" id="categories">
+
+            <div class="section-heading">
+                <span>EXPLORE OUR COLLECTION</span>
+                <h2>Shop by Category</h2>
+            </div>
+
+            <div class="category-grid">
+
+                <button class="category-card" data-category="Electronics">
+                    <img src="images/categories/electronics.jpg"
+                        alt="Electronics">
+                    <h3>Electronics</h3>
+                </button>
+
+                <button class="category-card" data-category="Fashion">
+                    <img src="images/categories/fashion.jpg"
+                        alt="Fashion">
+                    <h3>Fashion</h3>
+                </button>
+
+                <button class="category-card" data-category="Accessories">
+                    <img src="images/categories/accessories.jpg"
+                        alt="Accessories">
+                    <h3>Accessories</h3>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUCT SECTION -->
+
+        <section class="product-section" id="products">
+
+            <div class="section-heading">
+                <span>CURATED FOR YOU</span>
+                <h2>Explore Our Products</h2>
+            </div>
+
+            <div class="product-controls">
+
+                <input type="search" id="search-input"
+                    placeholder="Search products..."
+                    aria-label="Search products">
+
+                <select id="category-filter" aria-label="Filter by category">
+                    <option value="All">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Accessories">Accessories</option>
+                </select>
+
+            </div>
+
+            <div class="product-grid" id="product-grid">
+
+                <!-- Products will be displayed using JavaScript -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

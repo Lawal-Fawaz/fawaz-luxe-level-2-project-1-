@@ -93,3 +93,106 @@ if (signupForm) {
         }
     });
 }
+
+
+
+
+
+
+// LOGIN FORM
+
+let loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        
+
+        let email = document.getElementById("email").value.trim().toLowerCase();
+        let password = document.getElementById("password").value;
+        let errorMessage = document.getElementById("error-message");
+
+        
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        
+
+        let validUser = users.find(user =>
+            user.email === email && user.password === password
+        );
+
+        errorMessage.style.color = "#c0392b";
+
+    
+
+        if (!email || !password) {
+            errorMessage.innerText = "Please fill in all fields.";
+
+        } else if (!validUser) {
+            errorMessage.innerText = "Invalid email or password.";
+
+        } else {
+
+            
+
+            let currentUser = {
+                fullName: validUser.fullName,
+                email: validUser.email
+            };
+
+            localStorage.setItem("currentUser", JSON.stringify(currentUser));
+
+            errorMessage.style.color = "green";
+            errorMessage.innerText = "Login successful!";
+
+            loginForm.reset();
+
+            
+
+            setTimeout(function () {
+                window.location.href = "index.html";
+            }, 1500);
+        }
+    });
+}
+
+
+
+// PAGE PROTECTION
+
+let currentPage = window.location.pathname.split("/").pop();
+
+let protectedPages = ["index.html", "cart.html", ""];
+
+if (protectedPages.includes(currentPage)) {
+
+    let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+    if (!currentUser) {
+        window.location.replace("login.html");
+    }
+}
+
+// LOGOUT FUNCTION
+
+function logout() {
+    localStorage.removeItem("currentUser");
+
+    window.location.replace("login.html");
+}
+
+
+// PREVENT REPEATED LOGIN
+
+let authPages = ["signup.html", "login.html"];
+
+if (authPages.includes(currentPage)) {
+
+    let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+    if (currentUser) {
+        window.location.replace("index.html");
+    }
+}
