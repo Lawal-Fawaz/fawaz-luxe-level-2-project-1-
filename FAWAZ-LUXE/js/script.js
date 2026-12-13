@@ -1,6 +1,6 @@
 let productGrid = document.getElementById("product-grid");
 
-
+// DISPLAY PRODUCTS
 
 function displayProducts(productList) {
     productGrid.innerHTML = productList.map(product => `
@@ -33,3 +33,146 @@ function displayProducts(productList) {
 }
 
 displayProducts(products);
+
+
+// SEARCH AND CATEGORY FILTERING
+
+let searchInput = document.getElementById("search-input");
+let categoryFilter = document.getElementById("category-filter");
+
+function filterProducts() {
+
+    let searchValue = searchInput.value.toLowerCase().trim();
+    let selectedCategory = categoryFilter.value;
+
+    let filteredProducts = products.filter(product => {
+
+        let matchesSearch = product.name.toLowerCase().includes(searchValue);
+
+        let matchesCategory = selectedCategory === "All" ||
+            product.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    displayProducts(filteredProducts);
+
+    if (filteredProducts.length === 0) {
+        productGrid.innerHTML = `
+            <p class="no-products">No products found.</p>
+        `;
+    }
+}
+
+
+// SEARCH EVENT
+
+searchInput.addEventListener("input", filterProducts);
+
+
+// CATEGORY FILTER EVENT
+
+categoryFilter.addEventListener("change", filterProducts);
+
+
+// CLICKABLE CATEGORY CARDS
+
+let categoryCards = document.querySelectorAll(".category-card");
+
+categoryCards.forEach(card => {
+
+    card.addEventListener("click", function () {
+
+        categoryFilter.value = card.dataset.category;
+
+        searchInput.value = "";
+
+        filterProducts();
+
+        document.getElementById("products").scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+});
+
+
+// PERSONALIZED USER GREETING
+
+let loggedInUser = JSON.parse(localStorage.getItem("currentUser"));
+
+let userGreeting = document.getElementById("user-greeting");
+
+if (loggedInUser) {
+
+    let firstName = loggedInUser.fullName.split(" ")[0];
+
+    userGreeting.innerText = `Welcome, ${firstName}`;
+}
+
+
+// ANIMATED MOBILE NAVIGATION
+
+let menuButton = document.getElementById("menu-button");
+
+let navLinks = document.getElementById("nav-links");
+
+menuButton.addEventListener("click", function () {
+
+    menuButton.classList.toggle("active");
+
+    navLinks.classList.toggle("active");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        navLinks.classList.contains("active")
+    );
+});
+
+
+// CLOSE MENU FUNCTION
+
+function closeMenu() {
+
+    navLinks.classList.remove("active");
+
+    menuButton.classList.remove("active");
+
+    menuButton.setAttribute("aria-expanded", "false");
+}
+
+
+// CLOSE MENU AFTER CLICKING A LINK
+
+let navigationLinks = document.querySelectorAll(".nav-links a");
+
+navigationLinks.forEach(link => {
+
+    link.addEventListener("click", function () {
+
+        closeMenu();
+
+    });
+});
+
+
+// CLOSE MENU WHEN CLICKING OUTSIDE
+
+document.addEventListener("click", function (event) {
+
+    if (!navLinks.contains(event.target) &&
+        !menuButton.contains(event.target)) {
+
+        closeMenu();
+    }
+});
+
+
+// CLOSE MENU WHEN PRESSING ESCAPE
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+
+        closeMenu();
+    }
+});
