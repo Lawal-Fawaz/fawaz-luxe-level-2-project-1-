@@ -22,7 +22,8 @@ function displayProducts(productList) {
                     ₦${product.price.toLocaleString()}
                 </p>
 
-                <button class="add-to-cart">
+                <button class="add-to-cart"
+                    onclick="addToCart(${product.id})">
                     Add to Cart
                 </button>
 
@@ -176,3 +177,93 @@ document.addEventListener("keydown", function (event) {
         closeMenu();
     }
 });
+
+
+// CUSTOMER SHOPPING CART
+
+let cartKey = loggedInUser ? `cart_${loggedInUser.email}` : null;
+
+let cart = cartKey
+    ? JSON.parse(localStorage.getItem(cartKey)) || []
+    : [];
+
+
+// ADD TO CART
+
+function addToCart(productId) {
+
+    if (!loggedInUser) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    let selectedProduct = products.find(product =>
+        product.id === productId
+    );
+
+    if (!selectedProduct) {
+        return;
+    }
+
+    let existingProduct = cart.find(item =>
+        item.id === productId
+    );
+
+    if (existingProduct) {
+
+        existingProduct.quantity += 1;
+
+    } else {
+
+        cart.push({
+            id: selectedProduct.id,
+            name: selectedProduct.name,
+            price: selectedProduct.price,
+            image: selectedProduct.image,
+            category: selectedProduct.category,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+
+    updateCartCount();
+
+    showNotification(`${selectedProduct.name} added to cart!`);
+}
+
+
+// UPDATE CART COUNTER
+
+function updateCartCount() {
+
+    let totalQuantity = cart.reduce((total, item) =>
+        total + item.quantity, 0
+    );
+
+    document.getElementById("cart-count").innerText = totalQuantity;
+}
+
+updateCartCount();
+
+
+// CART NOTIFICATION
+
+let notificationTimer;
+
+function showNotification(message) {
+
+    let notification = document.getElementById("cart-notification");
+
+    notification.innerText = message;
+
+    notification.classList.add("show");
+
+    clearTimeout(notificationTimer);
+
+    notificationTimer = setTimeout(function () {
+
+        notification.classList.remove("show");
+
+    }, 2500);
+}
