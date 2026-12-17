@@ -189,6 +189,31 @@ function updateSummary() {
 }
 
 
+// SAVE COMPLETED ORDER
+
+function saveOrder(totalQuantity, totalPrice) {
+
+    let orderKey = `orders_${cartUser.email}`;
+
+    let orders = JSON.parse(localStorage.getItem(orderKey)) || [];
+
+    let newOrder = {
+        id: "FL-" + Date.now(),
+        date: new Date().toISOString(),
+        items: cart.map(item => ({ ...item })),
+        totalQuantity: totalQuantity,
+        totalPrice: totalPrice,
+        status: "Completed"
+    };
+
+    orders.unshift(newOrder);
+
+    localStorage.setItem(orderKey, JSON.stringify(orders));
+
+    return newOrder;
+}
+
+
 // CHECKOUT
 
 checkoutButton.addEventListener("click", function () {
@@ -205,10 +230,20 @@ checkoutButton.addEventListener("click", function () {
         total + item.price * item.quantity, 0
     );
 
+    // SAVE ORDER BEFORE CLEARING CART
+
+    let completedOrder = saveOrder(totalQuantity, totalPrice);
+
     let orderDetails = document.getElementById("order-details");
 
     orderDetails.innerHTML = `
-        <p>Items Purchased: <strong>${totalQuantity}</strong></p>
+        <p>Order ID:
+            <strong>${completedOrder.id}</strong>
+        </p>
+
+        <p>Items Purchased:
+            <strong>${totalQuantity}</strong>
+        </p>
 
         <p>Order Total:
             <strong>₦${totalPrice.toLocaleString()}</strong>
@@ -217,11 +252,13 @@ checkoutButton.addEventListener("click", function () {
         <p>Demo checkout completed successfully.</p>
     `;
 
+    // CLEAR SHOPPING CART
 
     cart = [];
 
     saveCart();
 
+    // DISPLAY SUCCESS MODAL
 
     document.getElementById("checkout-modal").hidden = false;
 

@@ -164,7 +164,12 @@ if (loginForm) {
 
 let currentPage = window.location.pathname.split("/").pop();
 
-let protectedPages = ["index.html", "cart.html", ""];
+let protectedPages = [
+    "index.html",
+    "cart.html",
+    "order.html",
+    ""
+];
 
 if (protectedPages.includes(currentPage)) {
 

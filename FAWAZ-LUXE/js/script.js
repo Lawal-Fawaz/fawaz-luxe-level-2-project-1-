@@ -97,7 +97,7 @@ categoryCards.forEach(card => {
 });
 
 
-// PERSONALIZED USER GREETING
+// PERSONALIZED WELCOME GREETING
 
 let loggedInUser = JSON.parse(localStorage.getItem("currentUser"));
 
@@ -107,7 +107,8 @@ if (loggedInUser) {
 
     let firstName = loggedInUser.fullName.split(" ")[0];
 
-    userGreeting.innerText = `Welcome, ${firstName}`;
+    userGreeting.innerText = `Welcome back, ${firstName}!`;
+
 }
 
 

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | FAWAZ LUXE</title>
+
+    <link rel="icon" type="image/png" href="images/branding/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/order.css">
+</head>
+
+<body class="store-page">
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement-bar">
+        <p>Discover Premium Products. Elevate Your Everyday.</p>
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html">
+                <img src="images/branding/navbar-logo.png"
+                    alt="FAWAZ LUXE"
+                    class="navbar-logo">
+            </a>
+
+            <div class="nav-actions">
+
+                <a href="index.html" class="cart-link">
+                    Shop
+                </a>
+
+                <a href="cart.html" class="cart-link">
+                    Cart
+                </a>
+
+                <button class="logout-button" onclick="logout()">
+                    Logout
+                </button>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- ORDER HISTORY -->
+
+    <main class="order-section">
+
+        <div class="section-heading">
+
+            <span>YOUR PURCHASES</span>
+
+            <h2>Order History</h2>
+
+            <p>Explore and review your previous purchases.</p>
+
+        </div>
+
+        <!-- ORDER STATISTICS -->
+
+        <div class="order-stats">
+
+            <div class="order-stat-card">
+                <p>Total Orders</p>
+                <h3 id="total-orders">0</h3>
+            </div>
+
+            <div class="order-stat-card">
+                <p>Items Purchased</p>
+                <h3 id="total-purchased">0</h3>
+            </div>
+
+            <div class="order-stat-card">
+                <p>Total Amount Spent</p>
+                <h3 id="total-spent">₦0</h3>
+            </div>
+
+        </div>
+
+        <!-- PREVIOUS ORDERS -->
+
+        <section class="order-history">
+
+            <div class="order-history-heading">
+
+                <h3>Your Orders</h3>
+
+                <span id="order-count">0 Orders</span>
+
+            </div>
+
+            <div id="order-list">
+
+                <!-- Orders will be displayed using JavaScript -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/order.js"></script>
+
+</body>
+</html>
