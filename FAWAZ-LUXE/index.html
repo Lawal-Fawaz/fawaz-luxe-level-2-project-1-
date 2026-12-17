@@ -11,6 +11,7 @@
   </head>
 
   <body class="store-page">
+
     <!-- ANNOUNCEMENT BAR -->
 
     <div class="announcement-bar">
@@ -21,6 +22,7 @@
 
     <header class="header">
       <nav class="navbar">
+
         <a href="index.html">
           <img
             src="images/branding/navbar-logo.png"
@@ -36,34 +38,15 @@
         </div>
 
         <div class="nav-actions">
-        <section class="welcome-section">
-
-    <div class="welcome-content">
-
-        <div class="welcome-text">
-
-            <span>YOUR PERSONAL SHOPPING EXPERIENCE</span>
-
-            <h2 id="user-greeting">Welcome back!</h2>
-
-            <p>Discover something exceptional today.</p>
-
-        </div>
-
-        <a href="order.html" class="welcome-order-link">
-            My Orders &rarr;
-        </a>
-
-    </div>
-
-</section>
 
           <a href="cart.html" class="cart-link">
             Cart
             <span id="cart-count">0</span>
           </a>
 
-          <button class="logout-button" onclick="logout()">Logout</button>
+          <button class="logout-button" onclick="logout()">
+            Logout
+          </button>
 
           <!-- ANIMATED HAMBURGER MENU -->
 
@@ -80,17 +63,46 @@
             <span></span>
           </button>
 
-          <a href="order.html" class="cart-link"> My Orders </a>
         </div>
+
       </nav>
     </header>
 
     <main>
+
+      <!-- PERSONALIZED WELCOME SECTION -->
+
+      <section class="welcome-section">
+
+        <div class="welcome-content">
+
+          <div class="welcome-text">
+
+            <span>YOUR PERSONAL SHOPPING EXPERIENCE</span>
+
+            <h2 id="user-greeting">Welcome back!</h2>
+
+            <p>Discover something exceptional today.</p>
+
+          </div>
+
+          <a href="order.html" class="welcome-order-link">
+            My Orders &rarr;
+          </a>
+
+        </div>
+
+      </section>
+
       <!-- HERO SECTION -->
 
       <section class="hero-section">
+
         <div class="hero-content">
-          <span class="hero-label"> THE PREMIUM COLLECTION </span>
+
+          <span class="hero-label">
+            THE PREMIUM COLLECTION
+          </span>
 
           <h1>
             Luxury Meets
@@ -105,44 +117,61 @@
           <a href="#products" class="hero-button">
             Explore Collection &rarr;
           </a>
+
         </div>
+
       </section>
 
       <!-- CATEGORY SECTION -->
 
       <section class="category-section" id="categories">
+
         <div class="section-heading">
           <span>EXPLORE OUR COLLECTION</span>
           <h2>Shop by Category</h2>
         </div>
 
         <div class="category-grid">
+
           <button class="category-card" data-category="Electronics">
-            <img src="images/categories/electronics.jpg" alt="Electronics" />
+            <img
+              src="images/categories/electronics.jpg"
+              alt="Electronics"
+            />
             <h3>Electronics</h3>
           </button>
 
           <button class="category-card" data-category="Fashion">
-            <img src="images/categories/fashion.jpg" alt="Fashion" />
+            <img
+              src="images/categories/fashion.jpg"
+              alt="Fashion"
+            />
             <h3>Fashion</h3>
           </button>
 
           <button class="category-card" data-category="Accessories">
-            <img src="images/categories/accessories.jpg" alt="Accessories" />
+            <img
+              src="images/categories/accessories.jpg"
+              alt="Accessories"
+            />
             <h3>Accessories</h3>
           </button>
+
         </div>
+
       </section>
 
       <!-- PRODUCT SECTION -->
 
       <section class="product-section" id="products">
+
         <div class="section-heading">
           <span>CURATED FOR YOU</span>
           <h2>Explore Our Products</h2>
         </div>
 
         <div class="product-controls">
+
           <input
             type="search"
             id="search-input"
@@ -156,18 +185,103 @@
             <option value="Fashion">Fashion</option>
             <option value="Accessories">Accessories</option>
           </select>
+
         </div>
 
         <div class="product-grid" id="product-grid">
           <!-- Products will be displayed using JavaScript -->
         </div>
+
       </section>
+
     </main>
 
-    <div class="cart-notification" id="cart-notification" role="status"></div>
+    <!-- PRODUCT DETAILS MODAL -->
+
+<div class="product-modal" id="product-modal" hidden>
+
+  <div class="product-modal-content"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Product details">
+
+    <button
+      type="button"
+      class="close-product-modal"
+      onclick="closeProductModal()"
+      aria-label="Close product details"
+    >
+      &times;
+    </button>
+
+    <div class="modal-product-image">
+      <img id="modal-image" alt="Product image">
+    </div>
+
+    <div class="modal-product-info">
+
+      <span id="modal-category"></span>
+
+      <h2 id="modal-name"></h2>
+
+      <p id="modal-price"></p>
+
+      <p id="modal-description"></p>
+
+      <div class="modal-quantity">
+
+        <span>Quantity</span>
+
+        <div class="quantity-controls">
+
+          <button
+            class="quantity-button"
+            onclick="decreaseModalQuantity()"
+          >
+            −
+          </button>
+
+          <span class="quantity-value" id="modal-quantity">
+            1
+          </span>
+
+          <button
+            class="quantity-button"
+            onclick="increaseModalQuantity()"
+          >
+            +
+          </button>
+
+        </div>
+
+      </div>
+
+      <button
+        class="modal-add-to-cart"
+        onclick="addModalProductToCart()"
+      >
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+    <!-- CART NOTIFICATION -->
+
+    <div
+      class="cart-notification"
+      id="cart-notification"
+      role="status"
+    ></div>
+
+    <!-- JAVASCRIPT FILES -->
 
     <script src="js/auth.js"></script>
     <script src="js/products.js"></script>
     <script src="js/script.js"></script>
+
   </body>
 </html>
